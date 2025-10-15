@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nodeapp1-pod
+  labels:
+    app: nodeapp1
+spec:
+  containers:
+  - name: nodeapp1
+    image: abdelrahimbebo/nodeapp1:v1
+    ports:
+    - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nodeapp1-service
+spec:
+  selector:
+    app: nodeapp1
+  ports:
+  - port: 3000
+    targetPort: 3000
+  type: ClusterIP
+

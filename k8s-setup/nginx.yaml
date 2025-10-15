@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-lb
+  labels:
+    app: nginx
+spec:
+  containers:
+  - name: nginx
+    image: abdelrahimbebo/nginx-lb:v5
+    ports:
+    - containerPort: 80
+    - containerPort: 443
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  selector:
+    app: nginx
+  ports:
+  - name: http
+    port: 80
+    targetPort: 80
+    nodePort: 30080
+  - name: https
+    port: 443
+    targetPort: 443
+    nodePort: 30443
+  type: NodePort
+
